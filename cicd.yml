@@ -3,8 +3,7 @@ name: devops ca2 CI/CD Pipeline
 on:
   push:
     branches: [ main ]
-    paths:
-      - '**.htm' # Only triggers if an HTML file is added or modified
+    paths: ["**.html"] # Only triggers if an HTML file is added or modified
 
 permissions:
   contents: read
@@ -24,7 +23,7 @@ jobs:
           root: .
 
   cd-deploy:
-    needs: ci-htm
+    needs: ci-html
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     environment:
@@ -34,8 +33,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Configures pages
+        uses: actions/configure-pages@v5
+
       - name: Upload site files
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
 
